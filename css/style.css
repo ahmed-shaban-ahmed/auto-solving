@@ -101,7 +101,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .main-nav { flex: 1; display: flex; justify-content: center; }
 .main-nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
-.main-nav a:not(.btn) { padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: .95rem; color: var(--muted); transition: color .2s, background .2s; }
+.main-nav a:not(.btn) { padding: 8px 10px; border-radius: 10px; font-weight: 600; font-size: .92rem; color: var(--muted); transition: color .2s, background .2s; white-space: nowrap; }
 .main-nav a:not(.btn):hover, .main-nav a.active { color: var(--blue); background: rgba(12, 139, 254, .08); }
 .nav-cta-mobile { display: none; }
 .header-actions { display: flex; align-items: center; gap: 10px; }
@@ -144,6 +144,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); font-weight: 800; letter-spacing: -.01em; }
 html[lang="en"] .hero h1 { letter-spacing: -.03em; }
+.hero h1 .nowr { white-space: nowrap; }
 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 580px; }
 .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; margin: 30px 0 26px; }
@@ -177,7 +178,7 @@ html[lang="en"] .hero h1 { letter-spacing: -.03em; }
 /* ===== Sections ===== */
 .section { padding: 100px 0; }
 .section-alt { background: var(--bg-alt); }
-.section-head { text-align: center; max-width: 680px; margin: 0 auto 54px; }
+.section-head { text-align: center; max-width: 800px; margin: 0 auto 54px; }
 .section-head.align-start { text-align: start; margin: 0; }
 .section-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 800; }
 .section-head p { color: var(--muted); font-size: 1.08rem; }
@@ -190,6 +191,8 @@ html[lang="en"] .hero h1 { letter-spacing: -.03em; }
 .service:hover::after { transform: scaleX(1); }
 .service p { color: var(--muted); margin: 0; }
 .service h3 { font-size: 1.2rem; }
+.service h3 [dir="ltr"] { white-space: nowrap; }
+.service h3 .pipe { margin-inline: .25em; opacity: .7; }
 .card-icon {
   width: 56px; height: 56px; display: grid; place-items: center; border-radius: 16px; margin-bottom: 20px;
   background: linear-gradient(135deg, rgba(12, 139, 254, .14), rgba(34, 211, 238, .14)); color: var(--blue);
@@ -381,8 +384,34 @@ html[dir="rtl"] .field input[dir="ltr"]:not(:placeholder-shown) { text-align: le
 .no-js .reveal { opacity: 1; transform: none; }
 
 /* ===== Responsive ===== */
-@media (max-width: 1150px) {
-  .main-nav a:not(.btn) { padding: 8px 8px; font-size: .9rem; }
+
+/* Challenges + service anchors + section CTAs + grouped tech */
+.challenge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.challenge-card { display: flex; flex-direction: column; }
+.challenge-card p { flex: 1; }
+.challenge-link {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin-top: 18px; font-weight: 700; color: var(--blue); width: fit-content;
+}
+.challenge-link:hover { text-decoration: underline; }
+.challenge-link .link-tag {
+  font: 700 .78rem 'Inter', sans-serif; padding: 3px 10px; border-radius: 999px;
+  background: rgba(12, 139, 254, .1); color: var(--blue);
+}
+.challenge-link .link-tag::before { content: "← "; }
+html[dir="ltr"] .challenge-link .link-tag::before { content: "→ "; }
+.challenge-close { text-align: center; color: var(--muted); max-width: 720px; margin: 40px auto 0; font-size: 1.05rem; }
+.section-cta { text-align: center; margin-top: 48px; }
+.section-cta p { font-weight: 700; font-size: 1.15rem; margin-bottom: 14px; }
+.service { scroll-margin-top: 96px; }
+.service:target { border-color: var(--blue); box-shadow: var(--shadow-lg); }
+.service:target::after { transform: scaleX(1); }
+.tech-groups { display: grid; gap: 28px; }
+.tech-group h3 { text-align: center; font-size: 1.05rem; margin-bottom: 14px; }
+.tech-group .tech-list { justify-content: center; }
+
+@media (max-width: 1500px) {
+  .main-nav a:not(.btn) { padding: 8px 7px; font-size: .88rem; }
   .header-cta { display: none; }
 }
 @media (max-width: 980px) {
@@ -413,9 +442,10 @@ html[dir="rtl"] .field input[dir="ltr"]:not(:placeholder-shown) { text-align: le
   .logo { height: 19px; }
   .header-actions { gap: 6px; }
   .icon-btn { width: 38px; height: 38px; }
-  .cards-grid, .portfolio-grid, .features { grid-template-columns: minmax(0, 1fr); }
+  .cards-grid, .portfolio-grid, .features, .challenge-grid { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .hero-buttons .btn { flex: 1 1 100%; }
+  .hero-points { padding-right: 72px; } /* WhatsApp is fixed to the physical right */
   .slide { padding: 30px 22px; }
   .slide blockquote { font-size: 1.05rem; }
   .contact-form { padding: 24px 20px; }

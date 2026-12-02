@@ -9,8 +9,12 @@
 
   /* ---------- i18n (Arabic is the default markup, English lives in data-en*) ---------- */
   var TITLES = {
-    ar: 'Auto Solving | حلول برمجية ذكية ومؤتمتة',
-    en: 'Auto Solving | Smart, Automated Software Solutions'
+    ar: 'Auto Solving | كل تحدٍ في أعمالك يستحق حلًا تقنيًا',
+    en: 'Auto Solving | A Technical Solution Designed for Every Business Challenge'
+  };
+  var DESCS = {
+    ar: 'نطوّر مواقع وتطبيقات وحلول أتمتة وذكاء اصطناعي مصممة وفق احتياجات أعمالك، لتبسيط عملياتك، واستثمار مواردك بكفاءة، وتطوير تجربة عملائك.',
+    en: 'We develop websites, apps, and automation and AI solutions designed around your business needs, to simplify your operations, use your resources efficiently, and improve your customer experience.'
   };
   var textEls = document.querySelectorAll('[data-en]');
   var ariaEls = document.querySelectorAll('[data-en-aria-label]');
@@ -32,6 +36,8 @@
     phEls.forEach(function (el) { el.setAttribute('placeholder', en ? el.dataset.enPlaceholder : el.dataset.arPlaceholder); });
     langBtn.querySelector('.lang-label').textContent = en ? 'ع' : 'EN';
     document.title = TITLES[lang];
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', DESCS[lang]);
     // refresh visible validation messages
     document.querySelectorAll('.field.invalid .error').forEach(function (e) { e.textContent = e.dataset['msg' + (en ? 'En' : 'Ar')]; });
     store.set('as-lang', lang);
